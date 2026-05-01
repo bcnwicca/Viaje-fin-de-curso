@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🗺️ Ideas para el Viaje — Valencia · Altea · Amposta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --azul:    #0B6E9B;
+    --azul2:   #3AAFDA;
+    --naranja: #F47C3C;
+    --verde:   #3BAD6A;
+    --crema:   #FFF8F0;
+    --oscuro:  #1C1C2E;
+    --gris:    #6B7280;
+    --blanco:  #FFFFFF;
+    --sombra:  0 4px 24px rgba(0,0,0,0.09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--crema);
+    color: var(--oscuro);
+    min-height: 100vh;
+  }
+
+  /* ── CABECERA ── */
+  header {
+    background: linear-gradient(160deg, #0B3D5E 0%, #0B6E9B 55%, #3AAFDA 100%);
+    padding: 52px 20px 80px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 0; width: 100%; height: 50px;
+    background: var(--crema);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3.6rem);
+    color: white;
+    letter-spacing: -1px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+  }
+  header h1 span { color: #FFD166; }
+  header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1rem; margin-top: 10px; font-weight: 300;
+  }
+  .emojis-row { font-size: 2rem; margin-bottom: 16px; letter-spacing: 6px; }
+
+  /* ── TABS ── */
+  .tabs-wrap {
+    display: flex; justify-content: center; gap: 10px;
+    padding: 32px 20px 0;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 12px 28px; border-radius: 99px;
+    border: 2.5px solid transparent;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    cursor: pointer;
+    color: var(--gris);
+    box-shadow: var(--sombra);
+    transition: all .22s ease;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tab-btn:hover { transform: translateY(-2px); }
+  .tab-btn.active-valencia { background: var(--naranja); color: white; border-color: var(--naranja); }
+  .tab-btn.active-altea    { background: var(--azul);    color: white; border-color: var(--azul); }
+  .tab-btn.active-amposta  { background: var(--verde);   color: white; border-color: var(--verde); }
+
+  /* ── FILTROS ── */
+  .filters-wrap {
+    display: flex; justify-content: center; gap: 8px;
+    padding: 20px 20px 0;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 6px 16px; border-radius: 99px;
+    border: 2px solid #E5E7EB;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-size: .85rem; font-weight: 600;
+    cursor: pointer; color: var(--gris);
+    transition: all .18s;
+  }
+  .filter-btn.active { background: var(--oscuro); color: white; border-color: var(--oscuro); }
+  .filter-btn:hover { border-color: var(--oscuro); }
+
+  /* ── GRID DE TARJETAS ── */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+  .city-section { display: none; }
+  .city-section.visible { display: block; }
+
+  .city-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+  }
+  .city-icon { font-size: 2.6rem; }
+  .city-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+  }
+  .city-header p { font-size: .9rem; color: var(--gris); margin-top: 2px; }
+  .count-badge {
+    margin-left: auto;
+    background: #F3F4F6;
+    color: var(--gris);
+    font-size: .8rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 99px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  /* ── TARJETA ── */
+  .card {
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    cursor: pointer;
+    transition: transform .22s ease, box-shadow .22s ease;
+    border: 2px solid transparent;
+    position: relative;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 36px rgba(0,0,0,0.14);
+  }
+  .card.open { border-color: var(--naranja); }
+  .card-top {
+    padding: 22px 22px 0;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .card-emoji { font-size: 2.4rem; flex-shrink: 0; }
+  .card-top-text h3 {
+    font-size: 1.05rem; font-weight: 700; line-height: 1.3;
+  }
+  .cat-tag {
+    display: inline-block;
+    font-size: .72rem; font-weight: 700;
+    padding: 2px 10px; border-radius: 99px;
+    margin-top: 5px;
+    text-transform: uppercase; letter-spacing: .4px;
+  }
+  .cat-cultura   { background:#FEF3C7; color:#92400E; }
+  .cat-aventura  { background:#D1FAE5; color:#065F46; }
+  .cat-naturaleza{ background:#DBEAFE; color:#1E40AF; }
+  .cat-gastronomia{ background:#FCE7F3; color:#831843; }
+  .cat-arte      { background:#EDE9FE; color:#4C1D95; }
+  .cat-deporte   { background:#FEE2E2; color:#991B1B; }
+
+  .card-preview {
+    padding: 14px 22px 18px;
+    font-size: .88rem; color: var(--gris); line-height: 1.55;
+  }
+
+  /* Detalle expandible */
+  .card-detail {
+    display: none;
+    padding: 0 22px 20px;
+    border-top: 1px dashed #E5E7EB;
+  }
+  .card.open .card-detail { display: block; }
+
+  .detail-loading {
+    display: flex; align-items: center; gap: 10px;
+    font-size: .85rem; color: var(--gris); padding: 12px 0;
+  }
+  .mini-spin {
+    width: 18px; height: 18px;
+    border: 3px solid #eee;
+    border-top-color: var(--naranja);
+    border-radius: 50%;
+    animation: spin 1s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .detail-content { font-size: .9rem; line-height: 1.7; }
+  .detail-content h4 { font-size: .92rem; color: var(--naranja); margin: 12px 0 5px; font-weight: 700; }
+  .detail-content ul { padding-left: 18px; }
+  .detail-content li { margin-bottom: 4px; }
+  .detail-content p  { margin-bottom: 8px; }
+  .detail-content strong { color: var(--oscuro); }
+
+  .card-footer {
+    padding: 10px 22px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: .8rem; color: #9CA3AF;
+  }
+  .expand-hint { font-size: .8rem; color: var(--azul); font-weight: 600; }
+  .card.open .expand-hint { color: var(--naranja); }
+
+  /* Sin resultados */
+  .empty-state {
+    text-align: center; padding: 60px 20px;
+    color: var(--gris);
+    display: none;
+  }
+  .empty-state.visible { display: block; }
+
+  /* Pie */
+  footer {
+    text-align: center; padding: 24px 20px;
+    font-size: .82rem; color: #9CA3AF;
+    border-top: 1px solid #F3F4F6;
+  }
+</style>
+</head>
+<body>
+
+<!-- CABECERA -->
+<header>
+  <div class="emojis-row">🍊 🌊 🦩</div>
+  <h1>Ideas para el Viaje<br/><span>4.º de ESO</span></h1>
+  <p>Valencia · Altea · Amposta — Explora, haz clic y descubre más sobre cada actividad</p>
+</header>
+
+<!-- TABS DE CIUDAD -->
+<div class="tabs-wrap">
+  <button class="tab-btn active-valencia" onclick="showCity('valencia',this)">🍊 Valencia</button>
+  <button class="tab-btn" onclick="showCity('altea',this)">⛵ Altea</button>
+  <button class="tab-btn" onclick="showCity('amposta',this)">🦩 Amposta</button>
+</div>
+
+<!-- FILTROS -->
+<div class="filters-wrap" id="filters-row">
+  <button class="filter-btn active" onclick="setFilter('todo',this)">Todas</button>
+  <button class="filter-btn" onclick="setFilter('cultura',this)">🏛️ Cultura</button>
+  <button class="filter-btn" onclick="setFilter('aventura',this)">🎢 Aventura</button>
+  <button class="filter-btn" onclick="setFilter('naturaleza',this)">🌿 Naturaleza</button>
+  <button class="filter-btn" onclick="setFilter('gastronomia',this)">🍴 Gastronomía</button>
+  <button class="filter-btn" onclick="setFilter('arte',this)">🎨 Arte</button>
+  <button class="filter-btn" onclick="setFilter('deporte',this)">🏄 Deporte</button>
+</div>
+
+<main>
+
+  <!-- ═══════ VALENCIA ═══════ -->
+  <section class="city-section visible" id="sec-valencia">
+    <div class="city-header">
+      <span class="city-icon">🏙️</span>
+      <div>
+        <h2>Valencia</h2>
+        <p>Arquitectura futurista, historia medieval y paella de verdad</p>
+      </div>
+      <span class="count-badge" id="count-valencia">0 ideas</span>
+    </div>
+    <div class="cards-grid" id="grid-valencia"></div>
+    <div class="empty-state" id="empty-valencia">No hay actividades con ese filtro para Valencia.</div>
+  </section>
+
+  <!-- ═══════ ALTEA ═══════ -->
+  <section class="city-section" id="sec-altea">
+    <div class="city-header">
+      <span class="city-icon">🏘️</span>
+      <div>
+        <h2>Altea</h2>
+        <p>Casas blancas, cúpulas azules y el Mediterráneo a tus pies</p>
+      </div>
+      <span class="count-badge" id="count-altea">0 ideas</span>
+    </div>
+    <div class="cards-grid" id="grid-altea"></div>
+    <div class="empty-state" id="empty-altea">No hay actividades con ese filtro para Altea.</div>
+  </section>
+
+  <!-- ═══════ AMPOSTA ═══════ -->
+  <section class="city-section" id="sec-amposta">
+    <div class="city-header">
+      <span class="city-icon">🌾</span>
+      <div>
+        <h2>Amposta</h2>
+        <p>Delta del Ebro, arrozales, flamencos y aventura en la naturaleza</p>
+      </div>
+      <span class="count-badge" id="count-amposta">0 ideas</span>
+    </div>
+    <div class="cards-grid" id="grid-amposta"></div>
+    <div class="empty-state" id="empty-amposta">No hay actividades con ese filtro para Amposta.</div>
+  </section>
+
+</main>
+
+<footer>
+  Haz clic en cualquier tarjeta para obtener información detallada generada con IA · Viaje de fin de etapa 4.º ESO
+</footer>
+
+<script>
+// ═══════════════════════════════════════
+//  DATOS DE ACTIVIDADES
+// ═══════════════════════════════════════
+const DATA = {
+  valencia: [
+    {
+      emoji: '🔭',
+      titulo: 'Ciudad de las Artes y las Ciencias',
+      cat: 'cultura',
+      preview: 'Uno de los conjuntos arquitectónicos más modernos de España. El Oceanogràfic es el acuario más grande de Europa y el Hemisfèric proyecta películas en una pantalla IMAX de 900 m².',
+      prompt: 'Dame información práctica para alumnos de 4.º de ESO sobre la Ciudad de las Artes y las Ciencias de Valencia: qué ver, precios aproximados, cuánto tiempo dedicarle y un consejo para aprovechar la visita al máximo. Responde en español con formato claro (usa emojis y listas cortas). Máximo 180 palabras.'
+    },
+    {
+      emoji: '🐠',
+      titulo: 'Oceanogràfic',
+      cat: 'naturaleza',
+      preview: 'El acuario más grande de Europa cuenta con más de 45.000 animales de 500 especies distintas. Hay túneles submarinos, delfines, belugas y tiburones.',
+      prompt: 'Dame información práctica para alumnos de 4.º de ESO sobre el Oceanogràfic de Valencia: animales destacados, precio de entrada, horarios y un consejo útil. Responde en español con listas cortas y emojis. Máximo 180 palabras.'
+    },
+    {
+      emoji: '🏰',
+      titulo: 'Casco antiguo: La Lonja y la Catedral',
+      cat: 'cultura',
+      preview: 'La Lonja de la Seda es Patrimonio de la Humanidad por la UNESCO. La Catedral guarda el Santo Cáliz, que según la tradición es el Grial. El barrio del Carmen está lleno de grafiti y arte urbano.',
+      prompt: 'Dame información práctica sobre el casco antiguo de Valencia para alumnos de 4.º de ESO: La Lonja, la Catedral, el barrio del Carmen. Qué ver, cuánto tiempo y por qué les va a resultar interesante a los adolescentes. Responde en español con emojis y listas. Máximo 180 palabras.'
+    },
+    {
+      emoji: '🎨',
+      titulo: 'Grafiti y arte urbano en el Carmen',
+      cat: 'arte',
+      preview: 'El barrio del Carmen es el más bohemio de Valencia. Sus calles están repletas de murales de artistas locales e internacionales que convierten el barrio en una galería de arte al aire libre.',
+      prompt: 'Explica el arte urbano y el grafiti del barrio del Carmen de Valencia para estudiantes de secundaria: artistas conocidos, zonas más interesantes, por qué este barrio es tan especial. Responde en español, máximo 180 palabras, con emojis.'
+    },
+    {
+      emoji: '🌿',
+      titulo: 'Jardín del Turia',
+      cat: 'naturaleza',
+      preview: 'Nueve kilómetros de parque verde en el antiguo cauce del río Turia. Hay zonas para hacer deporte, el parque Gulliver y bicicletas de alquiler disponibles.',
+      prompt: 'Describe el Jardín del Turia de Valencia para alumnos de 4.º de ESO: por qué el río fue desviado, qué se puede hacer allí hoy y por qué es especial para un grupo de adolescentes. Responde en español, máximo 180 palabras, con emojis.'
+    },
+    {
+      emoji: '🍚',
+      titulo: 'Taller de paella valenciana',
+      cat: 'gastronomia',
+      preview: 'Valencia es la cuna de la paella. Algunos restaurantes y alquerías ofrecen talleres de cocina para grupos escolares donde los alumnos aprenden a preparar el plato más famoso de España.',
+      prompt: 'Habla de la cultura de la paella valenciana para alumnos de 4.º de ESO: origen, ingredientes auténticos, diferencias con la paella de otros sitios y por qué es una experiencia divertida hacer el taller. Responde en español, máximo 180 palabras, con emojis.'
+    },
+    {
+      emoji: '🌊',
+      titulo: 'La Albufera y paseo en barca',
+      cat: 'naturaleza',
+      preview: 'La Albufera es el lago más grande de España y uno de los humedales más importantes de Europa. Un paseo en barca por sus canales permite ver aves, arrozales y el famoso atardecer sobre el agua.',
+      prompt: 'Dame información sobre la Albufera de Valencia para alumnos de 4.º de ESO: qué es, cómo llegar, qué se puede hacer allí y por qué es tan especial ecológicamente. Responde en español, máximo 180 palabras, con emojis.'
+    },
+    {
+      emoji: '🦁',
+      titulo: 'Bioparc Valencia',
+      cat: 'naturaleza',
+      preview: 'Un zoo sin jaulas donde los animales viven en hábitats naturales recreados. Está organizado por ecosistemas africanos: sabana, bosque ecuatorial y Madagascar.',
+      prompt: 'Describe el Bioparc de Valencia para alumnos de 4.º de ESO: qué lo hace diferente a un zoo normal, animales destacados, precio aproximado y por qué se puede ligar con temas de sostenibilidad y conservación. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🏛️',
+      titulo: 'Mercado Central de Valencia',
+      cat: 'gastronomia',
+      preview: 'Uno de los mercados de abastos más grandes y más bonitos de Europa. El edificio modernista de 1928 alberga más de 1.000 puestos de productos locales: frutas, especias, pescado y horchata.',
+      prompt: 'Describe el Mercado Central de Valencia para alumnos de 4.º de ESO: historia del edificio, qué encontrarán allí, qué probar y por qué es una visita cultural interesante. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🎢',
+      titulo: 'Escape Science (actividad grupal)',
+      cat: 'aventura',
+      preview: 'Retos científicos en equipo que mezclan el formato escape room con experimentos de ciencias. Perfectos para grupos escolares y para trabajar la cooperación y el pensamiento lógico.',
+      prompt: 'Explica las actividades de tipo Escape Science para grupos de secundaria en Valencia: en qué consisten, por qué son útiles pedagógicamente y cómo se pueden contratar. Responde en español, máximo 180 palabras, emojis.'
+    },
+  ],
+  altea: [
+    {
+      emoji: '🏘️',
+      titulo: 'Casco antiguo: el Fornet',
+      cat: 'cultura',
+      preview: 'Un laberinto de calles empedradas y fachadas blancas que corona la colina. Desde la plaza de la iglesia con sus cúpulas azules se ven el mar Mediterráneo y la Sierra de Bernia al mismo tiempo.',
+      prompt: 'Describe el casco antiguo de Altea (el Fornet) para alumnos de 4.º de ESO: por qué es tan bonito, qué ver, cuánto tiempo hace falta y un consejo para sacarlo el máximo partido. Responde en español, máximo 180 palabras, con emojis.'
+    },
+    {
+      emoji: '⛪',
+      titulo: 'Iglesia Nuestra Señora del Consuelo',
+      cat: 'cultura',
+      preview: 'La iglesia con cúpulas de azulejos azules es el símbolo de Altea. Está en lo más alto del casco histórico y desde su plaza se tiene una de las mejores vistas del litoral alicantino.',
+      prompt: 'Explica la iglesia de Nuestra Señora del Consuelo de Altea para alumnos de 4.º de ESO: historia, arquitectura, simbolismo de los azulejos azules y por qué merece la visita. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🚣',
+      titulo: 'Kayak y snorkel en la bahía',
+      cat: 'deporte',
+      preview: 'La bahía de Altea tiene aguas cristalinas y praderas de posidonia. Se pueden alquilar kayaks o apuntarse a rutas guiadas que incluyen snorkel en cuevas y calas poco masificadas.',
+      prompt: 'Explica la actividad de kayak y snorkel en la bahía de Altea para adolescentes: empresas locales, nivel de dificultad, qué se puede ver bajo el agua y por qué es una experiencia recomendable para grupos escolares. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '⛵',
+      titulo: 'Paseo en catamarán',
+      cat: 'aventura',
+      preview: 'Varios operadores ofrecen salidas en catamarán por la costa de Altea con parada para bañarse en calas inaccesibles por tierra. Algunas salidas incluyen una paella a bordo.',
+      prompt: 'Describe los paseos en catamarán en Altea para grupos de estudiantes: qué incluyen, duración, precio aproximado, qué calas se visitan y por qué es una experiencia memorable. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🏞️',
+      titulo: 'Parque Natural de la Serra Gelada',
+      cat: 'naturaleza',
+      preview: 'Unas 5.000 hectáreas de espacio natural protegido con senderos señalizados y vistas panorámicas de la bahía de Altea y el Peñón de Ifach. Hay una ruta de 5 km perfecta para grupos.',
+      prompt: 'Describe el Parque Natural de la Serra Gelada en Altea para alumnos de 4.º de ESO: qué fauna y flora hay, cuál es la mejor ruta, qué se ve desde los miradores y por qué merece hacerlo. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🏰',
+      titulo: 'Visita a Guadalest',
+      cat: 'cultura',
+      preview: 'A 30 minutos de Altea, Guadalest es uno de los pueblos más visitados de España. Está construido sobre una roca y conserva el castillo de San José con vistas al embalse de color azul turquesa.',
+      prompt: 'Describe Guadalest como excursión desde Altea para alumnos de 4.º de ESO: historia, qué ver, cuánto dura la visita y por qué es un lugar tan especial. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🌊',
+      titulo: 'Fuentes del Algar',
+      cat: 'naturaleza',
+      preview: 'Cascadas naturales de agua cristalina entre vegetación mediterránea. Es posible bañarse en las pozas naturales, perfectas para el verano. Están a 20 minutos de Altea.',
+      prompt: 'Describe las Fuentes del Algar para alumnos de 4.º de ESO: qué son, dónde están, cómo llegar desde Altea, si se puede bañar y qué hace especial este paraje. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🎨',
+      titulo: 'Galerías de arte y artesanía del casco antiguo',
+      cat: 'arte',
+      preview: 'Altea es conocida como el pueblo de los artistas. En el casco histórico hay decenas de galerías de pintura, talleres de cerámica y tiendas de artesanía tradicional.',
+      prompt: 'Explica por qué Altea es un pueblo de artistas y qué se puede encontrar en sus galerías y talleres del casco antiguo, para alumnos adolescentes. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🍽️',
+      titulo: 'Gastronomía local: arròs a banda',
+      cat: 'gastronomia',
+      preview: 'El arròs a banda (arroz a banda) es el plato típico del litoral alicantino: arroz cocido en caldo de pescado, servido por separado del marisco. Los restaurantes del puerto de Altea son el mejor lugar para probarlo.',
+      prompt: 'Explica el arròs a banda y la gastronomía del litoral de Altea a alumnos de 4.º de ESO: origen, cómo se come, qué otros platos probar y cuáles son los mejores sitios del puerto. Máximo 180 palabras, español, emojis.'
+    },
+  ],
+  amposta: [
+    {
+      emoji: '🦩',
+      titulo: 'Avistamiento de flamencos en el Delta',
+      cat: 'naturaleza',
+      preview: 'El Parque Natural del Delta del Ebro es uno de los mejores lugares de Europa para ver flamencos en libertad. En el Mirador de la Encanyissada, a veces se pueden ver miles de ellos.',
+      prompt: 'Explica el avistamiento de flamencos en el Delta del Ebro (Amposta) para alumnos de 4.º de ESO: dónde ir exactamente, cuándo es mejor verlos, qué otras aves hay y por qué este ecosistema es único en España. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🚣',
+      titulo: 'Ruta en kayak por el Delta',
+      cat: 'deporte',
+      preview: 'Empresa Deltaventur organiza rutas guiadas en kayak por las lagunas y canales del Delta del Ebro. Es la mejor manera de entrar en contacto con la naturaleza del parque desde el agua.',
+      prompt: 'Describe las rutas en kayak por el Delta del Ebro (Amposta/Deltebre) para alumnos de 4.º de ESO: nivel de dificultad, qué se ve durante el recorrido, cuánto duran y por qué es una actividad recomendada para grupos escolares. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🌾',
+      titulo: 'Paseo entre los arrozales',
+      cat: 'naturaleza',
+      preview: 'El Delta del Ebro produce el 30 % del arroz de Cataluña. En mayo los arrozales están en plena siembra y el paisaje es de un verde intenso. Se puede pasear en bicicleta por la red de caminos entre los campos.',
+      prompt: 'Explica los arrozales del Delta del Ebro a alumnos de 4.º de ESO: por qué el delta es ideal para el cultivo de arroz, cómo es el paisaje en mayo, qué se puede hacer en bici y cómo se relaciona con la gastronomía local. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🎡',
+      titulo: 'Parque de aventura Deltaventur',
+      cat: 'aventura',
+      preview: 'El parque de aventura en Deltebre, a pocos kilómetros de Amposta, ofrece tirolinas, puentes tibetanos, escalada y paintball en plena naturaleza del delta. Lleva más de 30 años de experiencia con grupos escolares.',
+      prompt: 'Describe el parque de aventura Deltaventur del Delta del Ebro para grupos de alumnos de 4.º de ESO: qué actividades tienen, precios aproximados, nivel de dificultad y por qué es un buen plan de grupo. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🛶',
+      titulo: 'Paseo en barca de perchar',
+      cat: 'cultura',
+      preview: 'Las barcas de perchar son embarcaciones de madera tradicionales del delta que se impulsan con un palo largo. Eran el transporte habitual de los agricultores y pescadores. Una experiencia única que conecta con la historia del territorio.',
+      prompt: 'Explica la actividad de paseo en barca de perchar en el Delta del Ebro (Amposta) para alumnos de 4.º de ESO: qué son estas barcas, cómo se manejan, por qué son históricamente importantes y dónde se puede hacerlo. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🦅',
+      titulo: 'MónNatura Delta del Ebro',
+      cat: 'naturaleza',
+      preview: 'Centro de interpretación del parque natural con exposiciones interactivas sobre la fauna y flora del delta. Tiene un mirador para observar flamencos y visitas guiadas adaptadas a grupos escolares.',
+      prompt: 'Describe MónNatura Delta del Ebro a alumnos de 4.º de ESO: qué se puede ver y aprender allí, si hay actividades interactivas, precio y cómo se enmarca dentro de la educación ambiental. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🌉',
+      titulo: 'Puente colgante de Amposta',
+      cat: 'cultura',
+      preview: 'Construido en 1915, el Pont Penjant es el símbolo de la ciudad. Es uno de los pocos puentes colgantes históricos de Cataluña y cruza el río Ebro con 134 metros de longitud.',
+      prompt: 'Explica el puente colgante de Amposta (Pont Penjant) a alumnos de 4.º de ESO: cuándo se construyó, para qué se usaba, qué lo hace especial históricamente y si se puede cruzar. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🍚',
+      titulo: 'Gastronomía del delta: arroz y ostras',
+      cat: 'gastronomia',
+      preview: 'En el delta del Ebro se cultivan el arroz y las ostras más reconocidos de España. Las ostras del delta son famosas por su sabor y algunos restaurantes ofrecen degustaciones con vista al río.',
+      prompt: 'Explica la gastronomía del Delta del Ebro (Amposta) a alumnos de 4.º de ESO: qué productos son típicos, cómo se comen las ostras, qué platos de arroz probar y cuál es la conexión entre el paisaje y la cocina local. Máximo 180 palabras, español, emojis.'
+    },
+    {
+      emoji: '🔭',
+      titulo: 'Miradores del Delta: Tancada y Encanyissada',
+      cat: 'naturaleza',
+      preview: 'Los miradores de La Tancada y la Encanyissada ofrecen vistas de las lagunas más grandes del delta con miles de aves. Al atardecer el cielo se tiñe de tonos anaranjados sobre los arrozales.',
+      prompt: 'Describe los miradores del Delta del Ebro (La Tancada y la Encanyissada) para alumnos de 4.º de ESO: qué se ve desde cada uno, a qué hora conviene ir, qué aves se pueden ver y por qué son impresionantes. Máximo 180 palabras, español, emojis.'
+    },
+  ]
+};
+
+// ═══════════════════════════════════════
+//  ESTADO
+// ═══════════════════════════════════════
+let currentCity   = 'valencia';
+let currentFilter = 'todo';
+
+// ═══════════════════════════════════════
+//  RENDERIZAR TARJETAS
+// ═══════════════════════════════════════
+function renderAll() {
+  ['valencia','altea','amposta'].forEach(city => {
+    const grid  = document.getElementById('grid-' + city);
+    const count = document.getElementById('count-' + city);
+    const empty = document.getElementById('empty-' + city);
+    const items = DATA[city].filter(d => currentFilter === 'todo' || d.cat === currentFilter);
+
+    count.textContent = items.length + ' idea' + (items.length !== 1 ? 's' : '');
+
+    if (items.length === 0) {
+      grid.innerHTML = '';
+      empty.classList.add('visible');
+    } else {
+      empty.classList.remove('visible');
+      grid.innerHTML = items.map((d, i) => cardHTML(city, i, d)).join('');
+    }
+  });
+}
+
+function cardHTML(city, idx, d) {
+  return `
+  <div class="card" id="card-${city}-${idx}" onclick="toggleCard('${city}',${idx})">
+    <div class="card-top">
+      <span class="card-emoji">${d.emoji}</span>
+      <div class="card-top-text">
+        <h3>${d.titulo}</h3>
+        <span class="cat-tag cat-${d.cat}">${catLabel(d.cat)}</span>
+      </div>
+    </div>
+    <div class="card-preview">${d.preview}</div>
+    <div class="card-detail" id="detail-${city}-${idx}"></div>
+    <div class="card-footer">
+      <span></span>
+      <span class="expand-hint" id="hint-${city}-${idx}">👆 Haz clic para saber más</span>
+    </div>
+  </div>`;
+}
+
+function catLabel(cat) {
+  const m = { cultura:'Cultura', aventura:'Aventura', naturaleza:'Naturaleza',
+               gastronomia:'Gastronomía', arte:'Arte', deporte:'Deporte' };
+  return m[cat] || cat;
+}
+
+// ═══════════════════════════════════════
+//  TOGGLE TARJETA (expande + llama API)
+// ═══════════════════════════════════════
+const cache = {};
+
+async function toggleCard(city, idx) {
+  const card   = document.getElementById(`card-${city}-${idx}`);
+  const detail = document.getElementById(`detail-${city}-${idx}`);
+  const hint   = document.getElementById(`hint-${city}-${idx}`);
+  const key    = `${city}-${idx}`;
+
+  // Si ya está abierta, cerrar
+  if (card.classList.contains('open')) {
+    card.classList.remove('open');
+    detail.style.display = 'none';
+    hint.textContent = '👆 Haz clic para saber más';
+    return;
+  }
+
+  // Abrir
+  card.classList.add('open');
+  detail.style.display = 'block';
+  hint.textContent = '🔼 Cerrar';
+
+  // Si ya tiene contenido cacheado, mostrarlo
+  if (cache[key]) {
+    detail.innerHTML = cache[key];
+    return;
+  }
+
+  // Mostrar spinner
+  detail.innerHTML = `
+    <div class="detail-loading">
+      <div class="mini-spin"></div>
+      Buscando información detallada…
+    </div>`;
+
+  const prompt = DATA[city][idx].prompt;
+
+  try {
+    const res  = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 400,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data?.content?.[0]?.text || 'No se pudo obtener información.';
+    const html = `<div class="detail-content">${miniMd(text)}</div>`;
+    cache[key] = html;
+    detail.innerHTML = html;
+  } catch (e) {
+    detail.innerHTML = '<div class="detail-content"><p>⚠️ No se pudo conectar con el asistente. Inténtalo de nuevo.</p></div>';
+  }
+}
+
+// ═══════════════════════════════════════
+//  MINI PARSER MARKDOWN → HTML
+// ═══════════════════════════════════════
+function miniMd(t) {
+  return t
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/^#+\s(.+)/gm, '<h4>$1</h4>')
+    .replace(/^- (.+)/gm, '<li>$1</li>')
+    .replace(/(<li>.*<\/li>\n?)+/g, m => '<ul>' + m + '</ul>')
+    .replace(/\n\n+/g, '</p><p>')
+    .replace(/^(?!<[hul])(.+)$/gm, (m, p) => p.trim() ? '<p>' + p + '</p>' : '')
+    .replace(/<p><\/p>/g, '');
+}
+
+// ═══════════════════════════════════════
+//  CAMBIAR CIUDAD
+// ═══════════════════════════════════════
+function showCity(city, btn) {
+  currentCity = city;
+  document.querySelectorAll('.city-section').forEach(s => s.classList.remove('visible'));
+  document.getElementById('sec-' + city).classList.add('visible');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active-valencia','active-altea','active-amposta');
+  });
+  btn.classList.add('active-' + city);
+}
+
+// ═══════════════════════════════════════
+//  CAMBIAR FILTRO
+// ═══════════════════════════════════════
+function setFilter(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAll();
+}
+
+// ─── INICIO ───
+renderAll();
+</script>
+</body>
+</html>
